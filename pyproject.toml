@@ -1,0 +1,29 @@
+[project]
+name = "ropedoped-py"
+version = "0.1.0"
+description = "RopeDoped Python analysis tools"
+requires-python = ">=3.12"
+dependencies = [
+    "capstone>=5.0",
+    "pyelftools>=0.31",
+    "scapy>=2.5",
+    "pwntools>=4.13",
+    "networkx>=3.3",
+    "numpy>=2.0",
+    "scikit-learn>=1.5",
+    "rich>=13.0",
+]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[project.scripts]
+ropedoped-scan    = "gadget_db:_main"
+ropedoped-chain   = "chain_reconstructor:_main"

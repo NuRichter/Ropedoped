@@ -1,0 +1,38 @@
+[package]
+name    = "ropedoped-core"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "ropedoped"
+path = "src/main.rs"
+
+[dependencies]
+tokio.workspace          = true
+anyhow.workspace         = true
+thiserror.workspace      = true
+tracing.workspace        = true
+tracing-subscriber.workspace = true
+serde.workspace          = true
+serde_json.workspace     = true
+clap.workspace           = true
+bytes.workspace          = true
+dashmap.workspace        = true
+crossbeam-channel.workspace = true
+ahash.workspace          = true
+
+pcap      = "2"
+pnet      = "0.35"
+pnet_base = "0.35"
+capstone  = "0.12"
+rusqlite  = { version = "0.31", features = ["bundled"] }
+sha2      = "0.10"
+hex       = "0.4"
+smallvec  = "1"
+arrayvec  = "0.7"
+bitvec    = "1"
+parking_lot = "0.12"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+aya      = "0.13"
+libc     = "0.2"
